@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>OTP Verification</title>
+
+<style>
+body {
+    font-family: Arial;
+    background: #f4f6f8;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    height: 100vh;
+}
+.card {
+    background: white;
+    padding: 30px;
+    width: 360px;
+    border-radius: 10px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+}
+.timer { color: red; text-align: center; font-weight: bold; }
+.hidden { display: none; }
+button { width:100%; padding:10px; margin-top:15px; }
+</style>
+</head>
+
+<body>
+<div class="card">
+
+<h2>OTP Verification</h2>
+
+<p class="timer">
+OTP expires in <span id="time">50</span> seconds
+</p>
+
+<form action="/user/api/verify" method="post" id="otpForm">
+    <input type="text" name="otp" placeholder="Enter OTP" required>
+    <button type="submit">Verify OTP</button>
+</form>
+
+<form action="/user/api/resend" method="post">
+    <button class="hidden" id="resendBtn">Resend OTP</button>
+</form>
+
+</div>
+
+<script>
+let time = 50;
+const timer = setInterval(() => {
+    time--;
+    document.getElementById("time").innerText = time;
+
+    if (time <= 0) {
+        clearInterval(timer);
+        document.getElementById("otpForm").classList.add("hidden");
+        document.getElementById("resendBtn").classList.remove("hidden");
+    }
+}, 1000);
+</script>
+</body>
+</html>
